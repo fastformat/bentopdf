@@ -7,6 +7,7 @@ import {
   GA_SCRIPT_ORIGINS,
   gaInlineHash,
 } from './lib/ga-snippet.mjs';
+import { GSC_ORIGINS, gscInlineHash } from './lib/gsc-snippet.mjs';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -57,19 +58,26 @@ const gaId = process.env.VITE_GA_ID;
 const gaScriptSources = gaId ? [...GA_SCRIPT_ORIGINS, gaInlineHash(gaId)] : [];
 const gaConnectOrigins = gaId ? GA_CONNECT_ORIGINS : [];
 
+// Must match the inject-gsc plugin in vite.config.ts, which reads the same var.
+const gscId = process.env.VITE_GSC_ID;
+const gscScriptSources = gscId ? [...GSC_ORIGINS, gscInlineHash(gscId)] : [];
+const gscOrigins = gscId ? GSC_ORIGINS : [];
+
 const scriptOrigins = uniq([
   ...wasmOrigins,
   ...tesseractOrigins,
   ...gaScriptSources,
+  ...gscScriptSources,
 ]);
 const connectOrigins = uniq([
   ...gaConnectOrigins,
+  ...gscOrigins,
   ...wasmOrigins,
   ...tesseractOrigins,
   corsProxyOrigin,
   ocrFontOrigin,
 ]);
-const fontOrigins = uniq([ocrFontOrigin].filter(Boolean));
+const fontOrigins = uniq([ocrFontOrigin, ...gscOrigins].filter(Boolean));
 
 const directives = [
   `default-src 'self'`,
@@ -81,7 +89,7 @@ const directives = [
   `connect-src 'self' blob: https://api.github.com https://fonts.gstatic.com ${connectOrigins.join(' ')}`.trim(),
   `object-src 'none'`,
   `base-uri 'self'`,
-  `frame-src 'self' blob:`,
+  `frame-src 'self' blob: ${gscOrigins.join(' ')}`.trim(),
   `frame-ancestors 'self'`,
   `form-action 'self'`,
 ];
