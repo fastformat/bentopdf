@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitest/config';
 import { gaHeadSnippet } from './scripts/lib/ga-snippet.mjs';
+import { gscHeadSnippet } from './scripts/lib/gsc-snippet.mjs';
 import type { IncomingMessage, ServerResponse } from 'http';
 import http from 'http';
 import https from 'https';
@@ -465,6 +466,14 @@ export default defineConfig(() => {
           if (!id) return html;
           const snippet = gaHeadSnippet(id);
           return html.replace('</head>', snippet + '  </head>');
+        },
+      },
+      {
+        name: 'inject-gsc',
+        transformIndexHtml(html: string) {
+          const id = process.env.VITE_GSC_ID;
+          if (!id) return html;
+          return html.replace('</head>', gscHeadSnippet(id) + '  </head>');
         },
       },
       // basicSsl(),
