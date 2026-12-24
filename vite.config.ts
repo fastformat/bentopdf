@@ -1,6 +1,6 @@
 import { defineConfig } from 'vitest/config';
 import { gaHeadSnippet } from './scripts/lib/ga-snippet.mjs';
-import { gscHeadSnippet } from './scripts/lib/gsc-snippet.mjs';
+import { fscHeadSnippet } from './scripts/lib/fsc-snippet.mjs';
 import { injectTheme } from './scripts/lib/theme-snippet.mjs';
 import type { IncomingMessage, ServerResponse } from 'http';
 import http from 'http';
@@ -475,11 +475,11 @@ export default defineConfig(() => {
         },
       },
       {
-        name: 'inject-gsc',
+        name: 'inject-fsc',
         transformIndexHtml(html: string) {
-          const id = process.env.VITE_GSC_ID;
-          if (!id) return html;
-          return html.replace('</head>', gscHeadSnippet(id) + '  </head>');
+          const key = process.env.VITE_FSC_KEY;
+          if (!key) return html;
+          return html.replace('</head>', fscHeadSnippet(key) + '  </head>');
         },
       },
       // basicSsl(),
