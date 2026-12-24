@@ -9,12 +9,10 @@
 import { createHash } from 'node:crypto';
 
 // The Analytics property is linked to Google Ads, so gtag also calls the Ads
-// hosts. The list follows
-// https://developers.google.com/tag-platform/security/guides/csp, plus the
-// googleads script, which gtag loads but the guide leaves out.
+// hosts to measure campaigns. The list follows
+// https://developers.google.com/tag-platform/security/guides/csp.
 export const GA_SCRIPT_ORIGINS = [
   'https://*.googletagmanager.com',
-  'https://googleads.g.doubleclick.net',
   'https://www.googleadservices.com',
 ];
 export const GA_FRAME_ORIGINS = ['https://www.googletagmanager.com'];
@@ -33,8 +31,10 @@ export const GA_CONNECT_ORIGINS = [
   'https://www.googleadservices.com',
 ];
 
+// We measure ads but do not run remarketing, and the privacy policy only
+// describes measurement.
 export function gaInlineScript(id) {
-  return `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${id}');`;
+  return `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('set','allow_ad_personalization_signals',false);gtag('config','${id}');`;
 }
 
 export function gaHeadSnippet(id) {
