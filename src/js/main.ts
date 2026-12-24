@@ -23,7 +23,10 @@ import {
   isToolDisabled,
   isCurrentPageDisabled,
 } from './utils/disabled-tools.js';
+import { initPromos } from './promos/promos.js';
 declare const __BRAND_NAME__: string;
+
+initPromos();
 
 const init = async () => {
   await initI18n();

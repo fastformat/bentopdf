@@ -71,6 +71,9 @@ export const formatBytes = (bytes: number, decimals = 1) => {
   return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
 };
 
+/** Fired on window after a result file is handed to the browser. */
+export const DOWNLOAD_EVENT = 'pdf-tools:download';
+
 export const downloadFile = (blob: Blob, filename: string): void => {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -80,6 +83,7 @@ export const downloadFile = (blob: Blob, filename: string): void => {
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
+  window.dispatchEvent(new Event(DOWNLOAD_EVENT));
 };
 
 export const readFileAsArrayBuffer = (
