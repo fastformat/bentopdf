@@ -15,6 +15,10 @@ import type { EmbedPdfContainer } from 'embedpdf-snippet';
 import type { DocManagerPlugin } from '@/types';
 
 let viewerInstance: EmbedPdfContainer | null = null;
+
+window.addEventListener('site-theme-change', (event) => {
+  viewerInstance?.setTheme((event as CustomEvent<'light' | 'dark'>).detail);
+});
 let docManagerPlugin: DocManagerPlugin | null = null;
 let isViewerInitialized = false;
 let currentFileName = 'document.pdf';
@@ -150,6 +154,12 @@ async function handleFiles(files: FileList) {
           maxDocuments: 10,
         },
         tabBar: 'always',
+        theme: {
+          preference:
+            document.documentElement.dataset.theme === 'dark'
+              ? 'dark'
+              : 'light',
+        },
       });
 
       const registry = await viewerInstance.registry;

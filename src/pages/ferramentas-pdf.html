@@ -145,13 +145,16 @@
               >PDF Multi Tool</span
             >
           </div>
-          <button
-            id="close-tool-btn"
-            class="flex items-center gap-1 bg-gray-700 hover:bg-gray-600 text-white px-2 sm:px-3 md:px-4 py-1 sm:py-1.5 md:py-2 rounded text-xs sm:text-sm md:text-base"
-          >
-            <i data-lucide="x" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-            <span data-i18n="common.close">Close</span>
-          </button>
+          <div class="flex items-center gap-2">
+            {{> theme-switch }}
+            <button
+              id="close-tool-btn"
+              class="flex items-center gap-1 bg-gray-700 hover:bg-gray-600 text-white px-2 sm:px-3 md:px-4 py-1 sm:py-1.5 md:py-2 rounded text-xs sm:text-sm md:text-base"
+            >
+              <i data-lucide="x" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+              <span data-i18n="common.close">Close</span>
+            </button>
+          </div>
         </div>
       </div>
     </nav>

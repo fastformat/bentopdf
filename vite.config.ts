@@ -1,6 +1,7 @@
 import { defineConfig } from 'vitest/config';
 import { gaHeadSnippet } from './scripts/lib/ga-snippet.mjs';
 import { gscHeadSnippet } from './scripts/lib/gsc-snippet.mjs';
+import { injectTheme } from './scripts/lib/theme-snippet.mjs';
 import type { IncomingMessage, ServerResponse } from 'http';
 import http from 'http';
 import https from 'https';
@@ -459,6 +460,11 @@ export default defineConfig(() => {
   return {
     base: (process.env.BASE_URL || '/').replace(/\/?$/, '/'),
     plugins: [
+      {
+        name: 'inject-theme',
+        // 'pre' so Vite bundles the module script it adds.
+        transformIndexHtml: { order: 'pre' as const, handler: injectTheme },
+      },
       {
         name: 'inject-ga',
         transformIndexHtml(html: string) {

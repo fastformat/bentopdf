@@ -65,7 +65,7 @@
 
     <style>
       .layers-container {
-        background: #374151;
+        background: var(--color-gray-700);
         border-radius: 0.75rem;
         padding: 1rem;
         margin-top: 1.5rem;
@@ -82,7 +82,7 @@
         align-items: center;
         justify-content: space-between;
         padding: 0.75rem 0.5rem;
-        border-bottom: 1px solid #4b5563;
+        border-bottom: 1px solid var(--color-gray-600);
       }
 
       .layer-item:last-child {
@@ -104,7 +104,7 @@
       }
 
       .layer-name {
-        color: #e5e7eb;
+        color: var(--color-gray-200);
         font-size: 0.875rem;
       }
 
@@ -119,9 +119,9 @@
       }
 
       .layer-actions button {
-        background: #4b5563;
+        background: var(--color-gray-600);
         border: none;
-        color: #9ca3af;
+        color: var(--color-gray-400);
         padding: 0.25rem 0.5rem;
         border-radius: 0.25rem;
         cursor: pointer;
@@ -129,18 +129,19 @@
       }
 
       .layer-actions button:hover {
-        background: #6b7280;
-        color: #fff;
+        background: var(--color-gray-500);
+        color: var(--text-strong, #fff);
       }
 
       .layer-delete:hover {
         background: #dc2626 !important;
+        color: #fff !important;
       }
 
       .layers-empty {
         text-align: center;
         padding: 2rem;
-        color: #9ca3af;
+        color: var(--color-gray-400);
       }
 
       .add-layer-form {
@@ -153,11 +154,11 @@
       .add-layer-form input {
         flex: 1;
         min-width: 200px;
-        background: #1f2937;
-        border: 1px solid #4b5563;
+        background: var(--color-gray-800);
+        border: 1px solid var(--color-gray-600);
         border-radius: 0.5rem;
         padding: 0.625rem;
-        color: #fff;
+        color: var(--text-strong, #fff);
       }
 
       .add-layer-form button {
