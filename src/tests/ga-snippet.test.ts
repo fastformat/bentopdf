@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { createHash } from 'node:crypto';
 import {
   GA_CONNECT_ORIGINS,
+  GA_SCRIPT_ORIGINS,
   gaHeadSnippet,
   gaInlineHash,
 } from '../../scripts/lib/ga-snippet.mjs';
@@ -18,5 +19,16 @@ describe('GA snippet and CSP hash', () => {
 describe('GA connect origins', () => {
   it('allows the bare analytics host, which a *. wildcard does not cover', () => {
     expect(GA_CONNECT_ORIGINS).toContain('https://analytics.google.com');
+  });
+
+  it('allows the Google Ads hosts that gtag calls', () => {
+    expect(GA_SCRIPT_ORIGINS).toContain('https://googleads.g.doubleclick.net');
+    for (const origin of [
+      'https://*.g.doubleclick.net',
+      'https://ad.doubleclick.net',
+      'https://www.google.com',
+    ]) {
+      expect(GA_CONNECT_ORIGINS).toContain(origin);
+    }
   });
 });

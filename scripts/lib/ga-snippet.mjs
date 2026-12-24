@@ -8,7 +8,16 @@
  */
 import { createHash } from 'node:crypto';
 
-export const GA_SCRIPT_ORIGINS = ['https://*.googletagmanager.com'];
+// The Analytics property is linked to Google Ads, so gtag also calls the Ads
+// hosts. The list follows
+// https://developers.google.com/tag-platform/security/guides/csp, plus the
+// googleads script, which gtag loads but the guide leaves out.
+export const GA_SCRIPT_ORIGINS = [
+  'https://*.googletagmanager.com',
+  'https://googleads.g.doubleclick.net',
+  'https://www.googleadservices.com',
+];
+export const GA_FRAME_ORIGINS = ['https://www.googletagmanager.com'];
 // A `*.` host-source never matches the bare host, and this property sends
 // hits to https://analytics.google.com/g/collect, so it is listed explicitly.
 export const GA_CONNECT_ORIGINS = [
@@ -16,6 +25,12 @@ export const GA_CONNECT_ORIGINS = [
   'https://*.google-analytics.com',
   'https://*.analytics.google.com',
   'https://*.googletagmanager.com',
+  'https://*.g.doubleclick.net',
+  'https://ad.doubleclick.net',
+  'https://pagead2.googlesyndication.com',
+  'https://www.google.com',
+  'https://www.google.com.br',
+  'https://www.googleadservices.com',
 ];
 
 export function gaInlineScript(id) {
