@@ -67,7 +67,7 @@ html[data-theme='light'] {
   }
 
   [class*='bg-black'],
-  .fixed.inset-0.bg-gray-900 {
+  .fixed.inset-0[class*='bg-gray-900/'] {
     --text-strong: #ffffff;
   }
 
@@ -186,9 +186,15 @@ html[data-theme='light'] {
     background-color: #9ca3af;
   }
 
-  .fixed.inset-0.bg-black,
-  .fixed.inset-0.bg-gray-900 {
+  /* Modal backdrops darken the page in both themes. */
+  .fixed.inset-0[class*='bg-gray-900/'] {
     background-color: rgb(17 24 39 / 0.6);
+  }
+
+  /* Cards that sit directly on the page, where gray-900 is also the page color. */
+  a.border.bg-gray-900:not(.group),
+  .rounded-2xl.border.bg-gray-900 {
+    background-color: var(--color-gray-800);
   }
 
   .tool-card,
