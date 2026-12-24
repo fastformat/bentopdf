@@ -8,6 +8,7 @@ import {
   gaInlineHash,
 } from './lib/ga-snippet.mjs';
 import { GSC_ORIGINS, gscInlineHash } from './lib/gsc-snippet.mjs';
+import { themeInlineHash } from './lib/theme-snippet.mjs';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -68,6 +69,7 @@ const scriptOrigins = uniq([
   ...tesseractOrigins,
   ...gaScriptSources,
   ...gscScriptSources,
+  themeInlineHash(),
 ]);
 const connectOrigins = uniq([
   ...gaConnectOrigins,

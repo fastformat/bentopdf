@@ -106,7 +106,7 @@ class WorkflowNodeElement extends LitElement {
           : null}
         <div
           style="
-          background: #1f2937; border: 1px solid #374151;
+          background: var(--color-gray-800); border: 1px solid var(--color-gray-700);
           border-radius: 12px; width: 100%; overflow: hidden;
         "
         >
@@ -117,7 +117,7 @@ class WorkflowNodeElement extends LitElement {
               data-wf="bar"
               style="
               height: 100%; width: 100%;
-              background: #6b7280; opacity: 0.25;
+              background: var(--color-gray-500); opacity: 0.25;
             "
             ></div>
           </div>
@@ -127,12 +127,12 @@ class WorkflowNodeElement extends LitElement {
             <span
               data-wf="dot"
               style="
-              width: 7px; height: 7px; border-radius: 50%; background: #6b7280; flex-shrink: 0;
+              width: 7px; height: 7px; border-radius: 50%; background: var(--color-gray-500); flex-shrink: 0;
             "
             ></span>
             <span
               data-wf="label"
-              style="font-size: 10px; color: #6b7280; font-weight: 500; flex: 1;"
+              style="font-size: 10px; color: var(--color-gray-500); font-weight: 500; flex: 1;"
               >Not connected</span
             >
             <span
@@ -140,7 +140,7 @@ class WorkflowNodeElement extends LitElement {
               style="
               cursor: pointer; display: flex; align-items: center; justify-content: center;
               width: 18px; height: 18px; border-radius: 4px;
-              color: #6b7280; transition: all 0.15s;
+              color: var(--color-gray-500); transition: all 0.15s;
             "
             >
               <svg
@@ -158,7 +158,9 @@ class WorkflowNodeElement extends LitElement {
               </svg>
             </span>
           </div>
-          <div style="height: 1px; background: #374151; margin: 0 14px;"></div>
+          <div
+            style="height: 1px; background: var(--color-gray-700); margin: 0 14px;"
+          ></div>
           <div
             style="padding: 10px 14px 12px; display: flex; align-items: flex-start; gap: 10px;"
           >
@@ -168,12 +170,12 @@ class WorkflowNodeElement extends LitElement {
             ></i>
             <div style="flex: 1; min-width: 0;">
               <div
-                style="font-size: 13px; font-weight: 600; color: #f3f4f6; line-height: 1.3;"
+                style="font-size: 13px; font-weight: 600; color: var(--color-gray-200); line-height: 1.3;"
               >
                 ${node.label}
               </div>
               <div
-                style="font-size: 11px; color: #9ca3af; margin-top: 2px; line-height: 1.3;"
+                style="font-size: 11px; color: var(--color-gray-400); margin-top: 2px; line-height: 1.3;"
               >
                 ${node.description}
               </div>
@@ -242,7 +244,7 @@ export function updateNodeDisplay(
   if (bar) {
     bar.className = st.animate ? 'wf-bar-slide' : '';
     bar.style.background = st.animate
-      ? `linear-gradient(90deg, #1f2937 0%, ${st.color} 50%, #1f2937 100%)`
+      ? `linear-gradient(90deg, var(--color-gray-800) 0%, ${st.color} 50%, var(--color-gray-800) 100%)`
       : st.color;
     bar.style.opacity =
       status === 'idle' && !connected
@@ -290,7 +292,7 @@ export async function createWorkflowEditor(
             return html`<div
               style="
             width: 14px; height: 14px; border-radius: 50%;
-            background: #6366f1; border: 2px solid #1f2937;
+            background: #6366f1; border: 2px solid var(--color-gray-800);
             box-shadow: 0 0 0 1px #6366f1; cursor: crosshair;
           "
             ></div>`;
@@ -380,7 +382,7 @@ export async function createWorkflowEditor(
       '[data-wf-delete]'
     );
     if (!target) return;
-    target.style.color = '#6b7280';
+    target.style.color = 'var(--color-gray-500)';
     target.style.background = 'transparent';
   };
 
