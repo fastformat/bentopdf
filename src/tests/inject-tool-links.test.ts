@@ -77,7 +77,7 @@ describe('injectIntoToolPage', () => {
   });
 });
 
-describe('injectIntoToolPage: related grid and academic CTA', () => {
+describe('injectIntoToolPage: related grid and ads', () => {
   const pageHtml = `<html><body>
   <h1>Juntar PDF</h1>
   <section class="max-w-6xl mx-auto">
@@ -102,33 +102,40 @@ describe('injectIntoToolPage: related grid and academic CTA', () => {
 
   it('links to signup with UTMs naming the tool page', () => {
     expect(out).toContain(
-      'href="https://fastformat.co/accounts/signup/?utm_source=pdf_tools&amp;utm_medium=referral&amp;utm_campaign=pdf_academic_cta&amp;utm_content=juntar-pdf"'
+      'href="https://fastformat.co/accounts/signup/?utm_source=pdf_tools&amp;utm_medium=referral&amp;utm_campaign=pdf_academic_cta&amp;utm_content=juntar-pdf&amp;utm_term=middle-tcc"'
     );
   });
 
-  it('places the CTA right before the related tools section', () => {
-    expect(out.indexOf('data-academic-cta')).toBeLessThan(
+  it('places the middle ad right before the related tools section', () => {
+    expect(out.indexOf('data-promo-slot="middle"')).toBeLessThan(
       out.indexOf('data-i18n="relatedTools.title"')
     );
   });
 
   it('never promises a Word export', () => {
-    const cta = out.slice(
-      out.indexOf('data-academic-cta'),
-      out.indexOf('</section>', out.indexOf('data-academic-cta'))
-    );
-    expect(cta).not.toMatch(/word|docx/i);
+    const ads = out.match(/<aside[\s\S]*?<\/aside>/g)!.join('');
+    expect(ads).not.toMatch(/word|docx/i);
   });
 
   it('is idempotent', () => {
     const again = injectIntoToolPage(out, merge, index, BASE);
     expect(again).toBe(out);
-    expect(again.match(/data-academic-cta/g)).toHaveLength(1);
+    expect(again.match(/data-promo-slot/g)).toHaveLength(3);
   });
 });
 
-it('adds the CTA before the footer when a page has no related section', () => {
+it('adds the ads before the footer when a page has no related section', () => {
   const out = injectIntoToolPage(toolHtml, merge, index, BASE);
-  expect(out).toContain('data-academic-cta');
-  expect(out.indexOf('data-academic-cta')).toBeLessThan(out.indexOf('<footer'));
+  expect(out).toContain('data-promo-slot="middle"');
+  expect(out.indexOf('data-promo-slot="middle"')).toBeLessThan(
+    out.indexOf('<footer')
+  );
+});
+
+it('adds the three ads to the hub, with the middle one above the directory', () => {
+  const out = injectIntoHub(hubHtml, index, BASE);
+  expect(out.match(/data-promo-slot/g)).toHaveLength(3);
+  expect(out.indexOf('data-promo-slot="middle"')).toBeLessThan(
+    out.indexOf('data-tool-directory')
+  );
 });
