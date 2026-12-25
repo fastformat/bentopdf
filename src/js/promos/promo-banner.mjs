@@ -162,6 +162,32 @@ export const PROMOS = [
     url: 'https://quantovouganhar.com.br/',
     campaign: 'pdf_house_promo',
   },
+  {
+    id: 'capitulos',
+    name: 'Capítulos',
+    creatives: [
+      {
+        id: 'comecar',
+        title: 'Quer ler a Bíblia toda e não sabe como começar?',
+        body: 'Escolha quantos capítulos ler por dia e o Capítulos mostra a leitura de hoje.',
+      },
+      // New Year text: remove it at the end of January 2027.
+      {
+        id: 'ano-2027',
+        title: 'Leia a Bíblia inteira em 2027',
+        body: 'São 3 ou 4 capítulos por dia, cerca de 10 minutos. O plano já vem dividido, dia a dia.',
+        url: 'https://capitulos.app/plano-de-leitura/1-ano/',
+      },
+      {
+        id: 'gratis',
+        title: 'A Bíblia inteira, grátis e sem cadastro',
+        body: 'Leia no celular, marque os capítulos e veja quanto falta para terminar.',
+      },
+    ],
+    cta: 'Criar meu plano',
+    url: 'https://capitulos.app/',
+    campaign: 'pdf_house_promo',
+  },
 ];
 
 /**

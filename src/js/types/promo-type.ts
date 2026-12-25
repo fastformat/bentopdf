@@ -10,7 +10,7 @@ export interface PromoCreative {
 }
 
 export interface Promo {
-  id: 'fastformat' | 'fastconcursos' | 'quantovouganhar';
+  id: 'fastformat' | 'fastconcursos' | 'quantovouganhar' | 'capitulos';
   name: string;
   creatives: readonly PromoCreative[];
   cta: string;

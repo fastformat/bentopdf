@@ -36,7 +36,7 @@ const toast = () =>
 it('moves one step per page and wraps around', () => {
   const first = nextOffset();
   expect(nextOffset()).toBe((first + 1) % PROMOS.length);
-  nextOffset();
+  for (let page = 2; page < PROMOS.length; page++) nextOffset();
   expect(nextOffset()).toBe(first);
 });
 
@@ -94,7 +94,7 @@ describe('on a tool page', () => {
     expect(shown).toEqual([
       ['top', 'fastconcursos'],
       ['middle', 'quantovouganhar'],
-      ['bottom', 'fastformat'],
+      ['bottom', 'capitulos'],
     ]);
   });
 
