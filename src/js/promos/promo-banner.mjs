@@ -179,9 +179,9 @@ export const PROMOS = [
         url: 'https://capitulos.app/plano-de-leitura/1-ano/',
       },
       {
-        id: 'gratis',
-        title: 'A Bíblia inteira, grátis e sem cadastro',
-        body: 'Leia no celular, marque os capítulos e veja quanto falta para terminar.',
+        id: 'conhecer-a-deus',
+        title: 'Conheça a Deus, capítulo por capítulo',
+        body: 'Leia a Bíblia inteira com um plano diário, grátis e sem cadastro.',
       },
     ],
     cta: 'Criar meu plano',
