@@ -8,7 +8,7 @@
 /** @typedef {import('../types/promo-type.ts').PromoCreative} PromoCreative */
 
 /** @type {readonly Promo[]} */
-export const PROMOS = [
+const ALL_PROMOS = [
   {
     id: 'fastformat',
     name: 'FastFormat',
@@ -164,6 +164,7 @@ export const PROMOS = [
   },
   {
     id: 'capitulos',
+    disabled: true,
     name: 'Capítulos',
     creatives: [
       {
@@ -189,6 +190,9 @@ export const PROMOS = [
     campaign: 'pdf_house_promo',
   },
 ];
+
+/** @type {readonly Promo[]} */
+export const PROMOS = ALL_PROMOS.filter((promo) => !promo.disabled);
 
 /**
  * @param {Promo} promo

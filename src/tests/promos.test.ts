@@ -94,7 +94,7 @@ describe('on a tool page', () => {
     expect(shown).toEqual([
       ['top', 'fastconcursos'],
       ['middle', 'quantovouganhar'],
-      ['bottom', 'capitulos'],
+      ['bottom', 'fastformat'],
     ]);
   });
 
