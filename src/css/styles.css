@@ -753,6 +753,15 @@ input[type='number']::-webkit-outer-spin-button {
   --promo-color: #b0322a;
 }
 
+.promo[data-promo='lexquest'] {
+  --promo-color: #111210;
+}
+
+/* The near-black brand color would blend into the dark page. */
+.promo[data-promo='lexquest'] .promo-art {
+  background: #d9f56b;
+}
+
 .promo-link {
   display: grid;
   justify-items: start;

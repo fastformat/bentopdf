@@ -10,7 +10,12 @@ export interface PromoCreative {
 }
 
 export interface Promo {
-  id: 'fastformat' | 'fastconcursos' | 'quantovouganhar' | 'capitulos';
+  id:
+    | 'fastformat'
+    | 'fastconcursos'
+    | 'quantovouganhar'
+    | 'capitulos'
+    | 'lexquest';
   /** Keeps the ad in the code but out of the rotation. */
   disabled?: boolean;
   name: string;
