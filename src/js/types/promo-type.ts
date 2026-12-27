@@ -11,6 +11,8 @@ export interface PromoCreative {
 
 export interface Promo {
   id: 'fastformat' | 'fastconcursos' | 'quantovouganhar' | 'capitulos';
+  /** Keeps the ad in the code but out of the rotation. */
+  disabled?: boolean;
   name: string;
   creatives: readonly PromoCreative[];
   cta: string;
