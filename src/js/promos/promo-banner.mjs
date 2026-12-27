@@ -189,6 +189,30 @@ const ALL_PROMOS = [
     url: 'https://capitulos.app/',
     campaign: 'pdf_house_promo',
   },
+  {
+    id: 'lexquest',
+    name: 'LexQuest',
+    creatives: [
+      {
+        id: 'palavra',
+        title: 'Você leu a lei. Na prova, a palavra some.',
+        body: 'Complete as palavras que faltam na Constituição e revise antes de esquecer. Grátis, sem cadastro.',
+      },
+      {
+        id: 'oab',
+        title: 'Vai fazer a OAB? Treine a letra da lei',
+        body: 'O LexQuest marca no texto da Constituição os dispositivos que já caíram no Exame de Ordem.',
+      },
+      {
+        id: 'plano',
+        title: 'A Constituição inteira em lições de 5 minutos',
+        body: 'Informe a data da prova e o LexQuest divide as lições pelos dias que você tem.',
+      },
+    ],
+    cta: 'Montar meu plano',
+    url: 'https://lexquest.com.br/',
+    campaign: 'pdf_house_promo',
+  },
 ];
 
 /** @type {readonly Promo[]} */
