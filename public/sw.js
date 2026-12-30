@@ -134,7 +134,7 @@ async function cacheFirstStrategyWithDedup(request, isCDN) {
       const buffer = await clone.arrayBuffer();
       if (buffer.byteLength > 0) {
         const cache = await caches.open(CACHE_NAME);
-        await removeDuplicateCache(cache, fileName, isCDN);
+        await removeDuplicateCache(cache, fileName, request.url);
         await cache.put(
           request,
           new Response(buffer, {
@@ -198,10 +198,11 @@ async function findCachedFile(fileName, requestUrl) {
     await cache.delete(requestUrl);
   }
 
+  // Same file name is not enough: the version is in the query (?v=), and
+  // different folders have files with the same name (es/ and en/messages.js).
   const requests = await cache.keys();
   for (const req of requests) {
-    const reqUrl = new URL(req.url);
-    if (reqUrl.pathname.endsWith(fileName)) {
+    if (isOtherCopy(new URL(req.url), new URL(requestUrl), fileName)) {
       const response = await cache.match(req);
       if (response) {
         const clone = response.clone();
@@ -216,16 +217,33 @@ async function findCachedFile(fileName, requestUrl) {
   return null;
 }
 
-async function removeDuplicateCache(cache, fileName, isCDN) {
+/** The same file of a package that exists both in the CDN and in the site. */
+function isOtherCopy(a, b, fileName) {
+  if (trustedCdnOrigins.has(a.origin) === trustedCdnOrigins.has(b.origin)) {
+    return false;
+  }
+  const [cdn, local] = trustedCdnOrigins.has(a.origin) ? [a, b] : [b, a];
+  const folder = getLocalPathForCDNUrl(cdn.pathname);
+  return (
+    folder !== null &&
+    cdn.pathname.endsWith(`/${fileName}`) &&
+    local.pathname === `${getBasePath()}${folder}${fileName}`
+  );
+}
+
+/** Deletes the other copy of the file and its other versions. */
+async function removeDuplicateCache(cache, fileName, requestUrl) {
+  const url = new URL(requestUrl);
   const requests = await cache.keys();
 
   for (const req of requests) {
     const reqUrl = new URL(req.url);
-    if (reqUrl.pathname.endsWith(fileName)) {
-      const reqIsCDN = trustedCdnOrigins.has(reqUrl.origin);
-      if (reqIsCDN !== isCDN) {
-        await cache.delete(req);
-      }
+    const otherVersion =
+      reqUrl.origin === url.origin &&
+      reqUrl.pathname === url.pathname &&
+      reqUrl.search !== url.search;
+    if (otherVersion || isOtherCopy(reqUrl, url, fileName)) {
+      await cache.delete(req);
     }
   }
 }
