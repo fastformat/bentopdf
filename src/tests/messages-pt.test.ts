@@ -22,13 +22,26 @@ function shownBy(source: string): string[] {
     .filter((text) => /[A-Z][a-z]/.test(text));
 }
 
+/** True when the Portuguese texts of the interface have the key. */
+function hasKey(key: string): boolean {
+  const [file, name] = key.includes(':') ? key.split(':') : ['common', key];
+  let value: unknown = JSON.parse(read(`public/locales/pt/${file}.json`));
+  for (const part of name.split('.')) {
+    value = (value as Record<string, unknown> | undefined)?.[part];
+  }
+  return typeof value === 'string';
+}
+
 describe('messages in Portuguese', () => {
   it.each(pages)('%s has no message without translation', (page) => {
     const script = read(`src/pages/${page}.html`).match(
       /\/(src\/js\/logic\/[\w-]+\.ts)/
     )![1];
-    const shown = shownBy(read(script));
-    expect(shown.length).toBeGreaterThan(3);
+    const source = read(script);
+    const keys = [...source.matchAll(/\bt\('([\w:.]+)'\)/g)].map((m) => m[1]);
+    const shown = shownBy(source).filter((text) => !keys.includes(text));
+    expect(shown.length + keys.length).toBeGreaterThan(3);
+    expect(keys.filter((key) => !hasKey(key))).toEqual([]);
     const missing = shown.filter(
       (text) => !(text in messages) && !(`${text}{}` in messages)
     );

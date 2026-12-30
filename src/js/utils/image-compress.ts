@@ -58,6 +58,9 @@ export async function compressImageFile(
         return;
       }
 
+      // JPEG has no transparency: without this, transparent areas turn black.
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, width, height);
       ctx.drawImage(img, 0, 0, width, height);
       URL.revokeObjectURL(url);
 
@@ -128,6 +131,9 @@ export async function compressImageBytes(
         return;
       }
 
+      // JPEG has no transparency: without this, transparent areas turn black.
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, width, height);
       ctx.drawImage(img, 0, 0, width, height);
       URL.revokeObjectURL(url);
 

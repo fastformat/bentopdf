@@ -337,14 +337,14 @@
     "name": "PDF para PNG",
     "subtitle": "Converta cada página do PDF em uma imagem PNG.",
     "imageScale": "Escala da imagem",
-    "imageScaleExplanation": "Maior escala = melhor qualidade mas arquivo maior",
+    "imageScaleExplanation": "Quanto maior a escala, mais nítida a imagem e maior o arquivo",
     "alert": {
       "invalidFile": "Arquivo inválido",
       "invalidFileExplanation": "Por favor envie um arquivo PDF.",
       "noFile": "Sem arquivo",
       "noFileExplanation": "Por favor envie um arquivo PDF primeiro.",
-      "conversionSuccess": "PDF convertido para PNG com sucesso!",
-      "conversionError": "Falha ao converter PDF para PNG. O arquivo pode estar corrompido."
+      "conversionSuccess": "PDF convertido em PNG. O download já começou.",
+      "conversionError": "Não foi possível converter o PDF. Ele pode estar danificado."
     },
     "loader": {
       "converting": "Convertendo para PNG..."
