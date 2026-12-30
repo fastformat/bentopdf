@@ -150,7 +150,7 @@
               class="text-xs text-gray-500"
               data-i18n="upload.hints.pdfDocuments"
             >
-              PDF Documents
+              Documentos PDF
             </p>
             <p class="text-xs text-gray-500" data-i18n="upload.filesNeverLeave">
               Seus arquivos nunca saem do seu dispositivo.
@@ -178,7 +178,7 @@
             <button
               id="prev-page"
               class="btn p-2 rounded-full bg-gray-700 hover:bg-gray-600"
-              title="Previous Page"
+              title="Página anterior"
               disabled
             >
               <i data-lucide="chevron-left" class="w-5 h-5"></i>
@@ -189,7 +189,7 @@
             <button
               id="next-page"
               class="btn p-2 rounded-full bg-gray-700 hover:bg-gray-600"
-              title="Next Page"
+              title="Próxima página"
               disabled
             >
               <i data-lucide="chevron-right" class="w-5 h-5"></i>
@@ -205,7 +205,7 @@
                 id="destructive-crop-toggle"
                 class="w-4 h-4 rounded text-indigo-600 bg-gray-700 border-gray-600 focus:ring-indigo-500"
               />
-              Flattening Crop (converts pages to images)
+              Corte definitivo (transforma as páginas em imagens)
             </label>
             <label
               class="flex items-center gap-2 text-sm font-medium text-gray-300 cursor-pointer"
@@ -215,7 +215,7 @@
                 id="apply-to-all-toggle"
                 class="w-4 h-4 rounded text-indigo-600 bg-gray-700 border-gray-600 focus:ring-indigo-500"
               />
-              Apply to all pages
+              Aplicar a todas as páginas
             </label>
           </div>
         </div>
@@ -229,7 +229,7 @@
         <!-- Options -->
 
         <button id="crop-button" class="btn-gradient w-full mt-6" disabled>
-          Crop & Download
+          Cortar e baixar
         </button>
       </div>
     </div>
@@ -291,11 +291,9 @@
             1
           </div>
           <div class="flex-1">
-            <h3 class="text-lg font-semibold text-white mb-1">
-              Enviar Arquivo
-            </h3>
-            <p class="text-gray-400" data-i18n="howItWorks.step1">
-              Clique ou arraste e solte seu arquivo para começar
+            <h3 class="text-lg font-semibold text-white mb-1">Envie o PDF</h3>
+            <p class="text-gray-400">
+              A primeira página abre com a área de corte por cima.
             </p>
           </div>
         </div>
@@ -306,9 +304,12 @@
             2
           </div>
           <div class="flex-1">
-            <h3 class="text-lg font-semibold text-white mb-1">Processar</h3>
-            <p class="text-gray-400" data-i18n="howItWorks.step2">
-              Clique no botão de processar para começar
+            <h3 class="text-lg font-semibold text-white mb-1">
+              Ajuste a área que fica
+            </h3>
+            <p class="text-gray-400">
+              Arraste os cantos da seleção. Marque "Aplicar a todas as páginas"
+              para repetir o corte no documento inteiro.
             </p>
           </div>
         </div>
@@ -319,9 +320,9 @@
             3
           </div>
           <div class="flex-1">
-            <h3 class="text-lg font-semibold text-white mb-1">Baixar</h3>
-            <p class="text-gray-400" data-i18n="howItWorks.step3">
-              Salve seu arquivo processado instantaneamente
+            <h3 class="text-lg font-semibold text-white mb-1">Corte e baixe</h3>
+            <p class="text-gray-400">
+              O PDF sai com o tamanho da área que você escolheu.
             </p>
           </div>
         </div>
@@ -398,41 +399,50 @@
           <summary
             class="cursor-pointer font-semibold text-white flex items-center justify-between"
           >
-            A ferramenta Cortar PDF é realmente grátis?
+            Como cortar as margens de todas as páginas?
             <i data-lucide="chevron-down" class="w-5 h-5"></i>
           </summary>
           <p class="mt-3 text-gray-400">
-            Sim! O FastFormat é 100% grátis, sem taxas ocultas, sem necessidade
-            de cadastro e com processamento ilimitado de arquivos.
+            Ajuste a seleção em uma página e marque "Aplicar a todas as
+            páginas". O mesmo corte vale para o PDF inteiro.
           </p>
         </details>
         <details class="bg-gray-800 p-5 rounded-lg border border-gray-700">
           <summary
             class="cursor-pointer font-semibold text-white flex items-center justify-between"
           >
-            Meus arquivos são privados e seguros?<i
-              data-lucide="chevron-down"
-              class="w-5 h-5"
-            ></i>
+            A parte cortada some do arquivo?
+            <i data-lucide="chevron-down" class="w-5 h-5"></i>
+          </summary>
+          <p class="mt-3 text-gray-400">
+            No corte comum ela só fica escondida e pode ser recuperada. Para
+            apagar de vez, marque "Corte definitivo": as páginas cortadas viram
+            imagem, e o texto delas deixa de ser selecionável.
+          </p>
+        </details>
+        <details class="bg-gray-800 p-5 rounded-lg border border-gray-700">
+          <summary
+            class="cursor-pointer font-semibold text-white flex items-center justify-between"
+          >
+            Quero separar páginas, não cortar as bordas. Uso qual ferramenta?
+            <i data-lucide="chevron-down" class="w-5 h-5"></i>
+          </summary>
+          <p class="mt-3 text-gray-400">
+            Use Dividir PDF para separar o documento em partes ou Excluir
+            Páginas para tirar as que sobram.
+          </p>
+        </details>
+        <details class="bg-gray-800 p-5 rounded-lg border border-gray-700">
+          <summary
+            class="cursor-pointer font-semibold text-white flex items-center justify-between"
+          >
+            Meus arquivos são privados e seguros?
+            <i data-lucide="chevron-down" class="w-5 h-5"></i>
           </summary>
           <p class="mt-3 text-gray-400">
             Com certeza! Todo o processamento acontece no seu navegador. Seus
             arquivos nunca saem do seu dispositivo, garantindo total
             privacidade.
-          </p>
-        </details>
-        <details class="bg-gray-800 p-5 rounded-lg border border-gray-700">
-          <summary
-            class="cursor-pointer font-semibold text-white flex items-center justify-between"
-          >
-            Existe limite de tamanho de arquivo?<i
-              data-lucide="chevron-down"
-              class="w-5 h-5"
-            ></i>
-          </summary>
-          <p class="mt-3 text-gray-400">
-            Não! Processe arquivos de qualquer tamanho, quantas vezes quiser, de
-            forma totalmente gratuita.
           </p>
         </details>
       </div>
@@ -471,20 +481,20 @@
           {
             "@type": "HowToStep",
             "position": 1,
-            "name": "Enviar Arquivo",
-            "text": "Clique ou arraste e solte seu arquivo para começar"
+            "name": "Envie o PDF",
+            "text": "A primeira página abre com a área de corte por cima."
           },
           {
             "@type": "HowToStep",
             "position": 2,
-            "name": "Processar",
-            "text": "Clique no botão de processar para começar"
+            "name": "Ajuste a área que fica",
+            "text": "Arraste os cantos da seleção. Marque \"Aplicar a todas as páginas\" para repetir o corte no documento inteiro."
           },
           {
             "@type": "HowToStep",
             "position": 3,
-            "name": "Baixar",
-            "text": "Salve seu arquivo processado instantaneamente"
+            "name": "Corte e baixe",
+            "text": "O PDF sai com o tamanho da área que você escolheu."
           }
         ]
       }

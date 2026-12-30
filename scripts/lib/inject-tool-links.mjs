@@ -12,11 +12,13 @@
 
 import { JSDOM } from 'jsdom';
 import { PROMOS, renderPromo } from '../../src/js/promos/promo-banner.mjs';
+import { extraRelated } from './related-map.mjs';
 import { relatedTools } from './tool-index.mjs';
 
 const DIRECTORY_MARKER = 'data-tool-directory';
 const RELATED_MARKER = 'data-related-tools';
 const HUB_LINK_MARKER = 'data-hub-link';
+const EXTRA_MARKER = 'data-extra-related';
 
 /** Static ad for one slot. The browser rotates it; crawlers get this one. */
 function promoNode(document, id, slot, slug, base) {
@@ -59,6 +61,35 @@ function centerRelatedGrid(document) {
   for (const card of grid.querySelectorAll(':scope > a')) {
     card.classList.add('w-[calc(50%-0.5rem)]', 'md:w-44');
   }
+}
+
+/** Puts the tools of the same subject before the cards of the page. */
+function addExtraRelated(document, tool, index, base) {
+  const title = document.querySelector('[data-i18n="relatedTools.title"]');
+  const grid = title?.nextElementSibling;
+  const sample = grid?.querySelector(':scope > a');
+  if (!sample || grid.hasAttribute(EXTRA_MARKER)) return;
+  grid.setAttribute(EXTRA_MARKER, '');
+
+  const linked = new Set(
+    [...grid.querySelectorAll('a[href]')].map((a) =>
+      a.getAttribute('href').replace(base, '')
+    )
+  );
+  const cards = extraRelated(tool.slug, linked, index).map((related) => {
+    const card = document.createElement('a');
+    card.setAttribute('href', `${base}${related.slug}`);
+    card.className = sample.className;
+    const name = document.createElement('h3');
+    name.className = 'text-white font-semibold mb-1';
+    name.textContent = related.name;
+    const subtitle = document.createElement('p');
+    subtitle.className = 'text-gray-400 text-sm';
+    subtitle.textContent = related.subtitle;
+    card.append(name, subtitle);
+    return card;
+  });
+  grid.prepend(...cards);
 }
 
 const CARD_CLASS =
@@ -164,6 +195,7 @@ export function injectIntoToolPage(html, tool, index, base) {
   const slugs = new Set(index.map((t) => t.slug));
 
   normalizeToolLinks(document, base, slugs);
+  addExtraRelated(document, tool, index, base);
   centerRelatedGrid(document);
 
   // The "back to tools" control is a <button>, invisible to crawlers.
