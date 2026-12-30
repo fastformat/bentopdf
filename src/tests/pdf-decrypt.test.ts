@@ -16,7 +16,7 @@ const {
   mockReadFileAsArrayBuffer: vi.fn(),
 }));
 
-const loadedDocument = { getPages: () => [] };
+const loadedDocument = { getPages: (): unknown[] => [] };
 
 vi.mock('../js/utils/cpdf-helper', () => ({
   getCpdf: mockGetCpdf,
