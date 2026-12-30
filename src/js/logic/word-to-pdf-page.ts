@@ -190,9 +190,13 @@ document.addEventListener('DOMContentLoaded', () => {
         e instanceof Error ? e.stack : ''
       );
       hideLoader();
+      const detail = e instanceof Error ? e.message : String(e);
+      const unreadable = detail.startsWith('Failed to load document');
       showAlert(
         'Error',
-        `An error occurred during conversion. Error: ${e instanceof Error ? e.message : String(e)}`
+        unreadable
+          ? 'The document could not be opened. If it has a password, remove it in Word and try again.'
+          : `An error occurred during conversion. Error: ${detail}`
       );
     }
   };

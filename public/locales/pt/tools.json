@@ -678,7 +678,7 @@
   },
   "wordToPdf": {
     "name": "Word para PDF",
-    "subtitle": "Converte documentos Word documents (DOCX, DOC, ODT, RTF) para PDF. Suporta múltiplos arquivos.",
+    "subtitle": "Converta documentos do Word (DOCX, DOC, ODT e RTF) em PDF. Aceita vários arquivos de uma vez.",
     "acceptedFormats": "Arquivos DOCX, DOC, ODT, RTF",
     "convertButton": "Converter para PDF"
   },
