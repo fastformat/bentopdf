@@ -6,9 +6,29 @@ import {
 } from '../utils/helpers.js';
 import { state } from '../state.js';
 import JSZip from 'jszip';
+import { isPyMuPDFAvailable, loadPyMuPDF } from '../utils/pymupdf-loader.js';
 import { deduplicateFileName } from '../utils/deduplicate-filename.js';
 import { batchDecryptIfNeeded } from '../utils/password-prompt.js';
 import type { QpdfInstanceExtended } from '@/types';
+
+/** The build of qpdf for the browser stops at damage that MuPDF recovers from. */
+async function repairWithPyMuPDF(file: File): Promise<Uint8Array | null> {
+  if (!isPyMuPDFAvailable()) return null;
+  try {
+    const pymupdf = await loadPyMuPDF();
+    const document = await pymupdf.open(
+      new Blob([await file.arrayBuffer()], { type: 'application/pdf' })
+    );
+    try {
+      return document.pageCount > 0 ? Uint8Array.from(document.save()) : null;
+    } finally {
+      document.close();
+    }
+  } catch (error) {
+    console.warn(`PyMuPDF could not repair ${file.name}:`, error);
+    return null;
+  }
+}
 
 export async function repairPdfFile(file: File): Promise<Uint8Array | null> {
   const inputPath = '/input.pdf';
@@ -77,7 +97,14 @@ export async function repairPdf() {
       const file = state.files[i];
       showLoader(`Repairing ${file.name} (${i + 1}/${state.files.length})...`);
 
-      const repairedData = await repairPdfFile(file);
+      let repairedData = await repairPdfFile(file);
+      if (!repairedData || repairedData.length === 0) {
+        // initializeQpdf() hides the loader.
+        showLoader(
+          `Repairing ${file.name} (${i + 1}/${state.files.length})...`
+        );
+        repairedData = await repairWithPyMuPDF(file);
+      }
 
       if (repairedData && repairedData.length > 0) {
         successfulRepairs.push({

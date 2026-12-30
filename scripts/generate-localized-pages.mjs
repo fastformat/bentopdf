@@ -38,8 +38,9 @@ function generate(data) {
     head(document, lang, page.title, page.description, url);
 
     const others = related(document, source, pages);
-    const list = document.querySelector('[data-i18n="relatedTools.title"]')
-      .nextElementSibling;
+    const list = document.querySelector(
+      '[data-i18n="relatedTools.title"]'
+    ).nextElementSibling;
     list.replaceChildren(
       ...others.map((key) => card(document, pages[key], link(pages[key].slug)))
     );
@@ -68,7 +69,10 @@ function generate(data) {
   // The drawing has the margins of ABNT.
   output['art.svg'] = Object.entries(data.promo.art).reduce(
     (svg, [text, value]) => svg.replace(`>${text}<`, `>${value}<`),
-    fs.readFileSync(path.join(DIST, 'images/promos/fastformat-art.svg'), 'utf-8')
+    fs.readFileSync(
+      path.join(DIST, 'images/promos/fastformat-art.svg'),
+      'utf-8'
+    )
   );
   output['messages.js'] = messagesScript(data, link(''));
   output['sitemap.xml'] = sitemap([
@@ -242,7 +246,8 @@ function hub(document, data, url, link) {
   main.className = 'max-w-6xl mx-auto px-4 py-12';
   main.setAttribute('data-translated', '');
   const title = document.createElement('h1');
-  title.className = 'text-3xl md:text-4xl font-bold text-white mb-3 text-center';
+  title.className =
+    'text-3xl md:text-4xl font-bold text-white mb-3 text-center';
   title.textContent = data.hub.heading;
   const intro = document.createElement('p');
   intro.className = 'text-gray-400 text-lg mb-8 text-center';
@@ -405,6 +410,8 @@ ${urls
 
 for (const file of fs.readdirSync(path.join(ROOT, 'i18n'))) {
   if (file.endsWith('.json')) {
-    generate(JSON.parse(fs.readFileSync(path.join(ROOT, 'i18n', file), 'utf-8')));
+    generate(
+      JSON.parse(fs.readFileSync(path.join(ROOT, 'i18n', file), 'utf-8'))
+    );
   }
 }

@@ -11,6 +11,7 @@ import {
   UnsupportedOcrLanguageError,
 } from '../utils/tesseract-language-availability.js';
 import { initI18n, t } from '../i18n/index.js';
+import { getLanguageFromUrl } from '../i18n/i18n';
 
 const pageState: OcrState = {
   file: null,
@@ -252,6 +253,30 @@ async function handleFileSelect(files: FileList | null) {
   }
 }
 
+const SPANISH_VARIANTS: Record<string, string> = {
+  sim: 'simplificado',
+  tra: 'tradicional',
+  cyrl: 'cirílico',
+  latn: 'latino',
+  old: 'antiguo',
+};
+
+/** The name of the language: in Spanish in the page in Spanish, or in English. */
+function languageName(code: string): string {
+  const name = tesseractLanguages[code as keyof typeof tesseractLanguages];
+  if (getLanguageFromUrl() !== 'es') return name;
+  if (code === 'frk') return 'Alemán (letra gótica)';
+  if (code === 'bod') return 'Tibetano';
+  const [base, variant] = code.split('_');
+  const spanish = new Intl.DisplayNames(['es'], {
+    type: 'language',
+    fallback: 'none',
+  }).of(base === 'chi' ? 'zh' : base);
+  if (!spanish) return name;
+  const label = spanish.charAt(0).toUpperCase() + spanish.slice(1);
+  return variant ? `${label} (${SPANISH_VARIANTS[variant]})` : label;
+}
+
 function populateLanguageList() {
   const langList = document.getElementById('lang-list');
   if (!langList) return;
@@ -267,11 +292,12 @@ function populateLanguageList() {
     return;
   }
 
-  availableEntries.forEach(function ([code, name]) {
+  availableEntries.forEach(function ([code, englishName]) {
+    const name = languageName(code);
     const label = document.createElement('label');
     label.className =
       'flex items-center gap-2 p-2 rounded-md hover:bg-gray-700 cursor-pointer';
-    label.dataset.search = `${name} ${code}`.toLowerCase();
+    label.dataset.search = `${name} ${englishName} ${code}`.toLowerCase();
 
     const checkbox = document.createElement('input');
     checkbox.type = 'checkbox';
@@ -373,9 +399,7 @@ document.addEventListener('DOMContentLoaded', async function () {
       const selected = Array.from(
         langList.querySelectorAll('.lang-checkbox:checked')
       ).map(function (cb) {
-        return tesseractLanguages[
-          (cb as HTMLInputElement).value as keyof typeof tesseractLanguages
-        ];
+        return languageName((cb as HTMLInputElement).value);
       });
 
       if (selectedLangsDisplay) {
