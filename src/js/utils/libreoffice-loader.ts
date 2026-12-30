@@ -53,8 +53,9 @@ export class LibreOfficeConverter {
 
       this.converter = new WorkerBrowserConverter({
         sofficeJs: `${this.basePath}soffice.js`,
-        sofficeWasm: `${this.basePath}soffice.wasm.gz`,
-        sofficeData: `${this.basePath}soffice.data.gz`,
+        // ?v=2: caches kept both files without Content-Encoding: gzip.
+        sofficeWasm: `${this.basePath}soffice.wasm.gz?v=2`,
+        sofficeData: `${this.basePath}soffice.data.gz?v=2`,
         sofficeWorkerJs: `${this.basePath}soffice.worker.js`,
         browserWorkerJs: `${this.basePath}browser.worker.global.js`,
         verbose: false,
