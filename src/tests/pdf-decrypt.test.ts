@@ -16,6 +16,8 @@ const {
   mockReadFileAsArrayBuffer: vi.fn(),
 }));
 
+const loadedDocument = { getPages: () => [] };
+
 vi.mock('../js/utils/cpdf-helper', () => ({
   getCpdf: mockGetCpdf,
   isCpdfAvailable: mockIsCpdfAvailable,
@@ -48,7 +50,7 @@ describe('pdf decrypt', () => {
     warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
     mockIsCpdfAvailable.mockReturnValue(true);
     mockIsPyMuPDFAvailable.mockReturnValue(true);
-    mockPdfDocumentLoad.mockResolvedValue({ loaded: true });
+    mockPdfDocumentLoad.mockResolvedValue(loadedDocument);
     mockReadFileAsArrayBuffer.mockResolvedValue(
       new Uint8Array([1, 2, 3]).buffer
     );
@@ -236,7 +238,7 @@ describe('pdf decrypt', () => {
     );
     expect(result.pdf).toEqual({
       type: 'pdf',
-      document: { loaded: true },
+      document: loadedDocument,
       bytes: new Uint8Array([8, 8, 8]),
       filename: 'locked_decrypted.pdf',
     });

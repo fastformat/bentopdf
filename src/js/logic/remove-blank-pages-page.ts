@@ -129,10 +129,20 @@ async function handleFileUpload(file: File) {
   }
 }
 
+// More than a page number: a page with a few lines is almost white too.
+const MAX_TEXT_IN_BLANK_PAGE = 10;
+
+async function hasText(page: pdfjsLib.PDFPageProxy): Promise<boolean> {
+  const { items } = await page.getTextContent();
+  const text = items.map((item) => ('str' in item ? item.str : '')).join('');
+  return text.replace(/\s/g, '').length > MAX_TEXT_IN_BLANK_PAGE;
+}
+
 async function isPageBlank(
   page: pdfjsLib.PDFPageProxy,
   maxNonWhitePercent = 0.5
 ): Promise<boolean> {
+  if (await hasText(page)) return false;
   const viewport = page.getViewport({ scale: 0.5 });
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');

@@ -1,4 +1,4 @@
-import { PDFDocument } from 'pdf-lib';
+import { PDFDocument, PDFName } from 'pdf-lib';
 import { initializeQpdf } from './helpers.js';
 
 type LoadOptions = Parameters<typeof PDFDocument.load>[1];
@@ -40,6 +40,17 @@ async function repairPdfBytes(pdf: Uint8Array): Promise<Uint8Array | null> {
   }
 }
 
+/** pdf-lib cannot embed a page with no Contents, which is valid: a blank page. */
+function addMissingContents(doc: PDFDocumentInstance): PDFDocumentInstance {
+  for (const { node } of doc.getPages()) {
+    if (!node.Contents()) {
+      const empty = doc.context.register(doc.context.stream(''));
+      node.set(PDFName.of('Contents'), empty);
+    }
+  }
+  return doc;
+}
+
 export async function loadPdfDocument(
   pdf: Uint8Array | ArrayBuffer,
   options?: LoadOptions
@@ -55,7 +66,7 @@ export async function loadPdfDocument(
 
   if (repaired) {
     try {
-      return await PDFDocument.load(repaired, loadOpts);
+      return addMissingContents(await PDFDocument.load(repaired, loadOpts));
     } catch (e) {
       console.warn(
         '[loadPdfDocument] Failed to load repaired PDF, falling back to original:',
@@ -64,5 +75,5 @@ export async function loadPdfDocument(
     }
   }
 
-  return PDFDocument.load(pdf, loadOpts);
+  return addMissingContents(await PDFDocument.load(pdf, loadOpts));
 }
