@@ -203,9 +203,14 @@ async function convertToPdf() {
     });
   } catch (e: unknown) {
     console.error('[JpgToPdf]', e);
+    const detail = e instanceof Error ? e.message : '';
+    // The engine answers a damaged image with a Python traceback.
+    const damaged = detail.includes('FileDataError');
     showAlert(
       'Conversion Error',
-      e instanceof Error ? e.message : 'Failed to convert images to PDF.'
+      damaged
+        ? 'One of the images could not be opened. It may be damaged.'
+        : detail || 'Failed to convert images to PDF.'
     );
   } finally {
     hideLoader();

@@ -6,7 +6,9 @@
     "excluir-paginas-pdf",
     "girar-pdf",
     "cortar-pdf",
-    "desbloquear-pdf"
+    "desbloquear-pdf",
+    "jpg-para-pdf",
+    "word-para-pdf"
   ],
   "messages": {
     "Error": "Erro",
@@ -115,6 +117,26 @@
     "Operation resulted in an empty file.": "O resultado ficou vazio. Tente com outro PDF.",
     "Initializing PDF engine...": "Carregando...",
     "Could not load the PDF engine. Please refresh the page and try again.": "Não foi possível carregar a ferramenta. Atualize a página e tente de novo.",
+
+    "Some files were skipped. Only JPG, JPEG, JP2, and JPX files are allowed.": "Alguns arquivos ficaram de fora. Aqui só entram imagens JPG, JPEG, JP2 e JPX.",
+    "Please select at least one JPG or JPEG2000 image.": "Escolha pelo menos uma imagem JPG.",
+    "Loading engine...": "Carregando...",
+    "Converting images to PDF...": "Criando o PDF...",
+    "One of the images could not be opened. It may be damaged.": "Não foi possível abrir uma das imagens. Ela pode estar danificada.",
+    "Failed to convert images to PDF.": "Não foi possível criar o PDF.",
+    "Failed to load PyMuPDF from CDN: {}": "Não foi possível carregar a ferramenta. Confira a internet e tente de novo. Detalhe: {}",
+
+    "Please select at least one Word document.": "Escolha pelo menos um documento do Word.",
+    "Loading conversion engine...": "Carregando o conversor...",
+    "Loading conversion engine ({}%)...": "Carregando o conversor ({}%)...",
+    "Conversion engine ready!": "Conversor pronto.",
+    "Processing...": "Convertendo...",
+    "Converting {}/{}: {}...": "Convertendo {} de {}: {}...",
+    "Conversion Complete": "Pronto",
+    "Successfully converted {} to PDF.": "{} foi convertido em PDF. O download já começou.",
+    "Successfully converted {} Word document(s) to PDF.": "Documentos convertidos: {}. O download do ZIP já começou.",
+    "The document could not be opened. If it has a password, remove it in Word and try again.": "Não foi possível abrir o documento. Se ele tem senha, tire a senha no Word e tente de novo.",
+    "An error occurred during conversion. Error: {}": "Não foi possível converter. Detalhe: {}",
 
     "Password Required": "Este PDF tem senha",
     "Enter password": "Digite a senha",
