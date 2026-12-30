@@ -106,6 +106,11 @@ export const getLanguageFromUrl = (): SupportedLanguage => {
   return 'en';
 };
 
+// Set by the build (vite.config.ts); the tests run without it.
+declare const __LOCALES_VERSION__: string;
+const LOCALES_VERSION =
+  typeof __LOCALES_VERSION__ === 'undefined' ? '' : __LOCALES_VERSION__;
+
 let initialized = false;
 
 export const initI18n = async (): Promise<typeof i18next> => {
@@ -123,7 +128,7 @@ export const initI18n = async (): Promise<typeof i18next> => {
     defaultNS: 'common',
     preload: [currentLang],
     backend: {
-      loadPath: `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}locales/{{lng}}/{{ns}}.json`,
+      loadPath: `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}locales/{{lng}}/{{ns}}.json?v=${LOCALES_VERSION}`,
     },
     interpolation: {
       escapeValue: false,
