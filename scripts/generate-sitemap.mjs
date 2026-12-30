@@ -13,7 +13,8 @@ const SITE_URL = (process.env.SITE_URL || 'https://www.bentopdf.com').replace(
 );
 const EXCLUDED_PAGES = new Set(['404', 'wasm-settings']);
 
-const languages = []; // pt-BR único (sem hreflang)
+// The pages in other languages are linked by generate-localized-pages.mjs.
+const languages = [];
 
 const PRIORITY_MAP = {
   index: 1.0,
@@ -106,9 +107,7 @@ function generateSitemap() {
 `;
     }
 
-    const defaultUrl = buildUrl('en', pageName);
-    sitemap += `    <xhtml:link rel="alternate" hreflang="x-default" href="${defaultUrl}"/>
-  </url>
+    sitemap += `  </url>
 `;
   }
 
