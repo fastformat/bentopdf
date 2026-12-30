@@ -12,6 +12,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
+import {
+  linkPage,
+  linkSitemap,
+  versionGroups,
+} from './lib/language-versions.mjs';
 import { eachText } from './lib/page-text.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -417,7 +422,7 @@ function runtime(data) {
 function sitemap(urls) {
   const day = new Date().toISOString().slice(0, 10);
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls
   .map((url) => `  <url><loc>${url}</loc><lastmod>${day}</lastmod></url>`)
   .join('\n')}
@@ -425,13 +430,13 @@ ${urls
 `;
 }
 
-for (const file of fs.readdirSync(path.join(ROOT, 'i18n'))) {
-  if (file.endsWith('.json')) {
-    generate(
-      JSON.parse(fs.readFileSync(path.join(ROOT, 'i18n', file), 'utf-8'))
-    );
-  }
-}
+const languages = fs
+  .readdirSync(path.join(ROOT, 'i18n'))
+  .filter((file) => file.endsWith('.json'))
+  .map((file) =>
+    JSON.parse(fs.readFileSync(path.join(ROOT, 'i18n', file), 'utf-8'))
+  );
+languages.forEach(generate);
 
 // After the other languages, which start from the pages without this script.
 const portuguese = JSON.parse(
@@ -445,3 +450,17 @@ for (const source of portuguese.pages) {
   fs.writeFileSync(path.join(DIST, `${source}.html`), dom.serialize());
 }
 console.log(`✅ pt: messages of ${portuguese.pages.length} tools`);
+
+// Last, when every page is written.
+const rewrite = (file, change) => {
+  const target = path.join(DIST, file);
+  fs.writeFileSync(target, change(fs.readFileSync(target, 'utf-8')));
+};
+const groups = versionGroups(languages, SITE_URL);
+for (const group of groups) {
+  group.forEach(({ file }) => rewrite(file, (html) => linkPage(html, group)));
+}
+for (const folder of ['', ...languages.map(({ lang }) => lang)]) {
+  rewrite(path.join(folder, 'sitemap.xml'), (xml) => linkSitemap(xml, groups));
+}
+console.log(`✅ ${groups.length} pages linked to their other languages`);
