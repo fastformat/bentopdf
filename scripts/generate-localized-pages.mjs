@@ -6,6 +6,7 @@
  * does not change. A text without translation stops the build, so that no page
  * mixes two languages.
  */
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -115,7 +116,12 @@ function adaptShell(document, data, slug) {
     .querySelectorAll(`a[href="${BASE}"]`)
     .forEach((a) => (a.href = `${BASE}${lang}`));
   const script = document.createElement('script');
-  script.src = `${BASE}${lang}/messages.js`;
+  // Browsers and Cloudflare keep the file for a year.
+  const version = createHash('sha256')
+    .update(messagesScript(data, `${BASE}${lang}/`))
+    .digest('hex')
+    .slice(0, 8);
+  script.src = `${BASE}${lang}/messages.js?v=${version}`;
   script.defer = true;
   document.head.append(script);
 }
