@@ -8,7 +8,10 @@
     "cortar-pdf",
     "desbloquear-pdf",
     "jpg-para-pdf",
-    "word-para-pdf"
+    "word-para-pdf",
+    "imagem-para-pdf",
+    "pdf-para-png",
+    "pdf-para-excel"
   ],
   "messages": {
     "Error": "Erro",
@@ -137,6 +140,23 @@
     "Successfully converted {} Word document(s) to PDF.": "Documentos convertidos: {}. O download do ZIP já começou.",
     "The document could not be opened. If it has a password, remove it in Word and try again.": "Não foi possível abrir o documento. Se ele tem senha, tire a senha no Word e tente de novo.",
     "An error occurred during conversion. Error: {}": "Não foi possível converter. Detalhe: {}",
+
+    "Some files were skipped. Only supported image formats are allowed.": "Alguns arquivos ficaram de fora. Aqui só entram imagens.",
+    "Please select at least one image file.": "Escolha pelo menos uma imagem.",
+    "Processing images...": "Preparando as imagens...",
+    "Failed to process HEIC file: {}": "Não foi possível abrir {}. A imagem pode estar danificada.",
+    "Failed to process WebP file: {}": "Não foi possível abrir {}. A imagem pode estar danificada.",
+
+    "Please upload a PDF file.": "Escolha um arquivo PDF.",
+    "Loading Engine...": "Carregando...",
+    "Extracting tables...": "Procurando tabelas...",
+    "Scanning page {} of {}...": "Procurando tabelas na página {} de {}...",
+    "No Tables Found": "Nenhuma tabela encontrada",
+    "No tables were detected in this PDF.": "A ferramenta só reconhece tabelas com linhas desenhadas, e o PDF não pode ser escaneado.",
+    "Creating Excel file...": "Criando a planilha...",
+    "Extracted {} table(s) to Excel!": "Tabelas na planilha: {}. O download já começou.",
+    "The PDF could not be opened. It may be damaged.": "Não foi possível abrir o PDF. Ele pode estar danificado.",
+    "Failed to convert PDF to Excel. {}": "Não foi possível converter. Detalhe: {}",
 
     "Password Required": "Este PDF tem senha",
     "Enter password": "Digite a senha",

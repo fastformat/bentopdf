@@ -135,7 +135,13 @@ async function convert() {
   } catch (e) {
     console.error(e);
     const message = e instanceof Error ? e.message : 'Unknown error';
-    showAlert('Error', `Failed to convert PDF to Excel. ${message}`);
+    const damaged = e instanceof Error && e.name === 'InvalidPDFException';
+    showAlert(
+      'Error',
+      damaged
+        ? 'The PDF could not be opened. It may be damaged.'
+        : `Failed to convert PDF to Excel. ${message}`
+    );
   } finally {
     hideLoader();
   }
