@@ -20,7 +20,7 @@ const SITE_URL = (process.env.SITE_URL || 'https://www.bentopdf.com').replace(
   ''
 );
 const BASE = (process.env.BASE_URL || '/').replace(/\/?$/, '/');
-const RELATED = 5;
+const RELATED = 8;
 
 const missing = new Set();
 

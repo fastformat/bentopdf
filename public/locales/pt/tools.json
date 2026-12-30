@@ -23,7 +23,7 @@
   },
   "splitPdf": {
     "name": "Dividir PDF",
-    "subtitle": "Extraia um intervalo de páginas para um novo PDF."
+    "subtitle": "Separe páginas ou divida o PDF em vários arquivos."
   },
   "compressPdf": {
     "name": "Comprimir PDF",
@@ -72,13 +72,13 @@
     "subtitle": "Salve uma seleção de páginas como novos arquivos."
   },
   "duplicateOrganize": {
-    "name": "Duplicar e Organizar",
-    "subtitle": "Duplique, reordene e exclua páginas.",
+    "name": "Organizar PDF",
+    "subtitle": "Mude a ordem das páginas, duplique ou exclua.",
     "saveChanges": "Salvar alterações"
   },
   "deletePages": {
-    "name": "Excluir Páginas PDF",
-    "subtitle": "Remova páginas específicas do seu documento."
+    "name": "Excluir Páginas do PDF",
+    "subtitle": "Remova as páginas que você não quer no documento."
   },
   "editBookmarks": {
     "name": "Editar Favoritos",
@@ -628,7 +628,7 @@
   },
   "removeRestrictions": {
     "name": "Desbloquear PDF",
-    "subtitle": "Remova proteção por senha e restrições de segurança de arquivos assinados digitalmente."
+    "subtitle": "Remova as restrições de impressão, cópia e edição do PDF."
   },
   "repairPdf": {
     "name": "Reparar PDF",
