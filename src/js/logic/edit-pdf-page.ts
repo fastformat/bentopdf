@@ -1,4 +1,5 @@
 // Logic for PDF Editor Page
+import { getLanguageFromUrl } from '../i18n/i18n';
 import { createIcons, icons } from 'lucide';
 import { showAlert, showLoader, hideLoader } from '../ui.js';
 import { formatBytes, downloadFile } from '../utils/helpers.js';
@@ -154,6 +155,9 @@ async function handleFiles(files: FileList) {
           maxDocuments: 10,
         },
         tabBar: 'always',
+        i18n: {
+          defaultLocale: getLanguageFromUrl() === 'es' ? 'es' : 'en',
+        },
         theme: {
           preference:
             document.documentElement.dataset.theme === 'dark'

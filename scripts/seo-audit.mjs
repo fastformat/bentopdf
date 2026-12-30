@@ -71,7 +71,8 @@ function expectedCanonicalForFile(rel) {
   const fileName = parts.pop();
   const baseName = fileName.replace(/\.html$/, '');
   const slug = baseName === 'index' ? '' : baseName;
-  const segments = [SITE_URL];
+  // dist/es/unir-pdf.html is /es/unir-pdf (generate-localized-pages.mjs).
+  const segments = [SITE_URL, ...parts];
   if (slug) segments.push(slug);
   return segments.join('/').replace(/\/+$/, '') || SITE_URL;
 }
