@@ -2,6 +2,7 @@ import { defineConfig } from 'vitest/config';
 import { gaHeadSnippet } from './scripts/lib/ga-snippet.mjs';
 import { fscHeadSnippet } from './scripts/lib/fsc-snippet.mjs';
 import { injectTheme } from './scripts/lib/theme-snippet.mjs';
+import { localesVersion } from './scripts/lib/locales-version.mjs';
 import type { IncomingMessage, ServerResponse } from 'http';
 import http from 'http';
 import https from 'https';
@@ -532,6 +533,9 @@ export default defineConfig(() => {
       }),
     ],
     define: {
+      __LOCALES_VERSION__: JSON.stringify(
+        localesVersion(resolve(__dirname, 'public/locales'))
+      ),
       __SIMPLE_MODE__: JSON.stringify(process.env.SIMPLE_MODE === 'true'),
       __BRAND_NAME__: JSON.stringify(process.env.VITE_BRAND_NAME || ''),
       __DISABLED_TOOLS__: JSON.stringify(
