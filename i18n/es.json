@@ -534,7 +534,6 @@
     "Higher scale = better quality but larger file size": "Más escala = mejor calidad y archivo más grande",
     "Corte as margens de cada página do seu PDF.": "Recorta los márgenes de cada página de tu PDF.",
     "Previous Page": "Página anterior",
-    "Page 1 of 1": "Página 1 de 1",
     "Next Page": "Página siguiente",
     "Flattening Crop (converts pages to images)": "Recorte definitivo (convierte las páginas en imágenes)",
     "Apply to all pages": "Aplicar a todas las páginas",
@@ -864,7 +863,8 @@
     "Esqueci a senha do PDF. A ferramenta descobre?": "Olvidé la contraseña del PDF. ¿La herramienta la descubre?",
     "Não. Se o PDF pede senha para abrir, você precisa saber qual é. Peça a senha a quem enviou o arquivo.": "No. Si el PDF pide contraseña para abrirse, necesitas saberla. Pídela a quien te envió el archivo.",
     "Desbloquear o PDF muda o conteúdo?": "¿Desbloquear el PDF cambia el contenido?",
-    "O texto e as imagens continuam iguais. Se o arquivo tiver assinatura digital, ela pode deixar de ser válida na cópia.": "El texto y las imágenes siguen iguales. Si el archivo tiene firma digital, puede dejar de ser válida en la copia."
+    "O texto e as imagens continuam iguais. Se o arquivo tiver assinatura digital, ela pode deixar de ser válida na cópia.": "El texto y las imágenes siguen iguales. Si el archivo tiene firma digital, puede dejar de ser válida en la copia.",
+    "Página 1 de 1": "Página 1 de 1"
   },
   "messages": {
     "Error": "Error",
