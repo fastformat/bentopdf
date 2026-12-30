@@ -569,7 +569,6 @@
     "Higher scale = better quality but larger file size": "Higher scale = better quality and a larger file",
     "Corte as margens de cada página do seu PDF.": "Trim the margins of each page of your PDF.",
     "Previous Page": "Previous page",
-    "Page 1 of 1": "Page 1 of 1",
     "Next Page": "Next page",
     "Flattening Crop (converts pages to images)": "Permanent crop (turns the pages into images)",
     "Apply to all pages": "Apply to all pages",
@@ -916,7 +915,8 @@
     "Esqueci a senha do PDF. A ferramenta descobre?": "I forgot the password of the PDF. Can the tool find it?",
     "Não. Se o PDF pede senha para abrir, você precisa saber qual é. Peça a senha a quem enviou o arquivo.": "No. If the PDF asks for a password to open, you need to know it. Ask the person who sent you the file.",
     "Desbloquear o PDF muda o conteúdo?": "Does unlocking the PDF change its content?",
-    "O texto e as imagens continuam iguais. Se o arquivo tiver assinatura digital, ela pode deixar de ser válida na cópia.": "The text and images stay the same. If the file has a digital signature, it may no longer be valid in the copy."
+    "O texto e as imagens continuam iguais. Se o arquivo tiver assinatura digital, ela pode deixar de ser válida na cópia.": "The text and images stay the same. If the file has a digital signature, it may no longer be valid in the copy.",
+    "Página 1 de 1": "Page 1 of 1"
   },
   "messages": {
     "Success": "Done",

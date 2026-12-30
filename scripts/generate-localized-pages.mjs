@@ -2,9 +2,10 @@
  * Post-build step: writes the pages in other languages (dist/<lang>/) from the
  * built pages in Portuguese and the texts of i18n/<lang>.json.
  *
- * The pages in Portuguese are only read, never written: what Google has of them
- * does not change. A text without translation stops the build, so that no page
- * mixes two languages.
+ * The texts of the pages in Portuguese do not change. Those of
+ * i18n/messages/pt.json only get the script that translates the messages of the
+ * tools. A text without translation stops the build, so that no page mixes two
+ * languages.
  */
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -115,13 +116,21 @@ function adaptShell(document, data, slug) {
   document
     .querySelectorAll(`a[href="${BASE}"]`)
     .forEach((a) => (a.href = `${BASE}${lang}`));
+  addMessages(
+    document,
+    `${BASE}${lang}/messages.js`,
+    messagesScript(data, `${BASE}${lang}/`)
+  );
+}
+
+function addMessages(document, src, content) {
   const script = document.createElement('script');
   // Browsers and Cloudflare keep the file for a year.
   const version = createHash('sha256')
-    .update(messagesScript(data, `${BASE}${lang}/`))
+    .update(content)
     .digest('hex')
     .slice(0, 8);
-  script.src = `${BASE}${lang}/messages.js?v=${version}`;
+  script.src = `${src}?v=${version}`;
   script.defer = true;
   document.head.append(script);
 }
@@ -295,7 +304,8 @@ function hub(document, data, url, link) {
 /**
  * The tools write their messages in English, inside the scripts shared with the
  * pages in Portuguese. This one, only in the pages of the language, translates
- * them as they appear and keeps "back to the tools" in the language.
+ * them as they appear and keeps "back to the tools" in the language. Without
+ * `home`, as in the pages in Portuguese, it only translates.
  */
 function messagesScript(data, home) {
   const exact = {};
@@ -311,7 +321,7 @@ function messagesScript(data, home) {
   const fixed = (text) => text.replaceAll('{}', '').length;
   patterns.sort((a, b) => fixed(b[0]) - fixed(a[0]));
   return `(${runtime})(${JSON.stringify({
-    home: home.replace(/\/$/, ''),
+    home: home?.replace(/\/$/, ''),
     exact,
     patterns,
   })});\n`;
@@ -377,7 +387,7 @@ function runtime(data) {
       } else {
         change.addedNodes.forEach((node) => {
           // The ad after a download is in Portuguese.
-          if (node.classList?.contains('promo')) node.remove();
+          if (data.home && node.classList?.contains('promo')) node.remove();
           else visit(node);
         });
       }
@@ -390,6 +400,7 @@ function runtime(data) {
     attributeFilter: ATTRIBUTES,
   });
 
+  if (!data.home) return;
   document.addEventListener(
     'click',
     (event) => {
@@ -421,3 +432,16 @@ for (const file of fs.readdirSync(path.join(ROOT, 'i18n'))) {
     );
   }
 }
+
+// After the other languages, which start from the pages without this script.
+const portuguese = JSON.parse(
+  fs.readFileSync(path.join(ROOT, 'i18n/messages/pt.json'), 'utf-8')
+);
+const content = messagesScript(portuguese);
+fs.writeFileSync(path.join(DIST, 'messages-pt.js'), content);
+for (const source of portuguese.pages) {
+  const dom = open(source);
+  addMessages(dom.window.document, `${BASE}messages-pt.js`, content);
+  fs.writeFileSync(path.join(DIST, `${source}.html`), dom.serialize());
+}
+console.log(`✅ pt: messages of ${portuguese.pages.length} tools`);
